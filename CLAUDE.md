@@ -51,9 +51,15 @@ Admin: `pedro.albarran@gmail.com`.
 - Frontend: `git push origin main` actualiza los dos Pages (push doble, mismo setup
   de remotes/credenciales que FAE_Room_Booking — ver su CLAUDE.md §mirror).
 
+- Hay tres despliegues activos con URL propia (los dos antiguos constan en el historial del repo).
+  `deploy.fish` solo actualiza el actual: tras cada cambio de seguridad, igualar los otros con
+  `clasp create-deployment -V <versión> --deploymentId <ID>` (`clasp list-deployments`).
+- Pruebas: `node ~/Github/FAE_Room_Booking/tests/run.js` cubre las dos apps.
+
 ## Herencia
 
 Todo lo demás (auth Google + session tokens, allowlist, panel admin, escapado XSS,
 LockService, auto-logout, privacidad de emails, formato texto en columnas B:D) es
 idéntico a FAE_Room_Booking; su `CLAUDE.md` es la referencia técnica extendida.
-`SEMINARS`/`BLOCKS` existen pero están vacíos.
+`SEMINARS`/`BLOCKS` existen pero están vacíos; si se usan, el backend no los comprueba (en
+FAE_Room_Booking sí: `fixedSlots()`).
