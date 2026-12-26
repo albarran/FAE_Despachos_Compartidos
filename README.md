@@ -17,7 +17,7 @@ Reserva de puestos en los despachos compartidos del Departamento de Fundamentos 
 
 ## Cómo usarlo
 
-1. **Entra** con tu cuenta de Google (`@gcloud.ua.es` o `@ua.es`).
+1. **Entra** con tu cuenta de Google (`@gcloud.ua.es` o `@gmail.com`).
 2. **Reserva**: elige despacho → navega al día → indica hora de inicio y fin → Reservar. El formulario te dice cuántos puestos quedan libres en esa franja.
 3. **Cancela**: solo puedes cancelar tus propias reservas. El administrador puede cancelar cualquiera.
 

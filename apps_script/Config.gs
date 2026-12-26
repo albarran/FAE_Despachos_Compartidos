@@ -26,16 +26,13 @@ const ADMIN_EMAILS = ['pedro.albarran@gmail.com'];
 // Reutilizado del proyecto FAE_Room_Booking (mismos orígenes autorizados).
 const GOOGLE_CLIENT_ID = '626032110486-21n999lfth0jf48373g4ttb97jrt5eq1.apps.googleusercontent.com';
 
-// Dominios que se autentican con Google (sin contraseña).
+// Dominios que se autentican con Google (única vía de acceso).
 const GOOGLE_AUTH_DOMAINS = ['gcloud.ua.es', 'gmail.com'];
-
-// Dominios sin Google Workspace → contraseña en la app.
-const PASSWORD_DOMAINS = ['ua.es'];
 
 // Dominios auto-permitidos (no requieren estar en `allowlist`).
 // Mismo esquema que FAE_Room_Booking: cualquier email de estos dominios
-// puede registrarse / autenticarse.
-const AUTO_ALLOWED_DOMAINS = ['gcloud.ua.es', 'ua.es', 'gmail.com'];
+// puede autenticarse. Solo tienen efecto los que están en GOOGLE_AUTH_DOMAINS.
+const AUTO_ALLOWED_DOMAINS = ['gcloud.ua.es', 'gmail.com'];
 
 // Duración de la sesión (en ms).
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 días

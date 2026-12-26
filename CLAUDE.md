@@ -36,7 +36,7 @@ misma arquitectura, con modelo de **aforo** en lugar de exclusividad.
 
 ## Autorización de usuarios
 
-`AUTO_ALLOWED_DOMAINS = ['gcloud.ua.es', 'ua.es', 'gmail.com']` — mismo esquema que
+`AUTO_ALLOWED_DOMAINS = ['gcloud.ua.es', 'gmail.com']` — mismo esquema que
 FAE_Room_Booking (decisión de Pedro, 2026-09-08). Emails de otros dominios → allowlist
 explícita desde el panel admin. Los `ADMIN_EMAILS` siempre entran.
 Admin: `pedro.albarran@gmail.com`.
