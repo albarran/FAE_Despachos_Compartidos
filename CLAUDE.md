@@ -37,13 +37,15 @@ misma arquitectura, con modelo de **aforo** en lugar de exclusividad.
 ## Autorización de usuarios
 
 `AUTO_ALLOWED_DOMAINS = ['gcloud.ua.es', 'gmail.com']` — mismo esquema que
-FAE_Room_Booking (decisión de Pedro, 2026-09-08). Emails de otros dominios → allowlist
-explícita desde el panel admin. Los `ADMIN_EMAILS` siempre entran.
+FAE_Room_Booking (decisión de Pedro, 2026-09-08). Entra cualquier cuenta de Google de
+esos dominios (ratificado 2026-12-26). Para admitir otro dominio hay que añadirlo a `GOOGLE_AUTH_DOMAINS`
+en `Config.gs` y en `config.js`; la allowlist por sí sola no lo habilita.
 Admin: `pedro.albarran@gmail.com`.
 
 ## Sheet y despliegue
 
-- `SHEET_ID` en `apps_script/Config.gs` (Sheet restringida, propietario Pedro; NO publicar el ID).
+- `SHEET_ID` en `apps_script/Config.gs`. El repo es público, así que el ID también: la protección es
+  el acceso **Restringido** de la Sheet (propietario Pedro), que no debe cambiarse nunca.
 - Las pestañas se auto-crean en el primer request (`getOrCreateSheet`).
 - Backend: `cd apps_script && ./deploy.fish "mensaje"` (clasp push + create-deployment).
 - Frontend: `git push origin main` actualiza los dos Pages (push doble, mismo setup

@@ -25,4 +25,4 @@ Reglas: una persona no puede tener dos reservas solapadas en el mismo despacho. 
 
 ## Administración
 
-Contacta con Pedro Albarrán (admin) para dudas o para autorizar un email de otro dominio.
+Contacta con Pedro Albarrán (admin) para cualquier duda o problema de acceso.
