@@ -565,17 +565,22 @@ async function saveBookingFromModal() {
   if (isPast(date)) {
     showMsg('modal-msg','No se puede reservar en el pasado.','error'); return;
   }
-  const blocked = allBookings(room).find(b => b.type==='block' && b.date===date && b.start<end && b.end>start);
-  if (blocked) {
-    showMsg('modal-msg','Ese día está bloqueado.','error'); return;
-  }
-  const own = allBookings(room).find(b => b.type==='user' && b.email===S.user.email
-    && b.date===date && b.start<end && b.end>start);
-  if (own) {
-    showMsg('modal-msg','Ya tienes una reserva que se solapa en este despacho.','error'); return;
-  }
-  if (freeSeats(room, date, start, end) <= 0) {
-    showMsg('modal-msg','No quedan puestos libres en ese horario.','error'); return;
+  const problem = () => {
+    const over = allBookings(room).filter(b => b.date===date && b.start<end && b.end>start);
+    if (over.some(b => b.type==='block')) return 'Ese día está bloqueado.';
+    const own = over.find(b => b.type==='user' && b.email===S.user.email);
+    if (own) return `Ya tienes una reserva de ${own.start} a ${own.end} que se solapa en este despacho.`;
+    if (freeSeats(room, date, start, end) <= 0) return 'No quedan puestos libres en ese horario.';
+    return '';
+  };
+  if (problem()) {
+    // Los datos en memoria pueden ser viejos (otra pestaña, otro usuario): recargar antes de rechazar.
+    setBtn('modal-save-btn', true, 'Comprobando…');
+    await loadBookings();
+    setBtn('modal-save-btn', false, 'Reservar');
+    if (!S.user) return;
+    const p = problem();
+    if (p) { showMsg('modal-msg', p, 'error'); return; }
   }
   setBtn('modal-save-btn', true, 'Reservando…');
   const r = await api('addBooking', { room, date, start, end, note });
@@ -789,7 +794,8 @@ function showMsg(id,text,type='') {
 // ─── data ────────────────────────────────────────────────
 async function loadBookings() {
   const r = await api('getBookings',{});
-  S.bookings = r.bookings||[];
+  if (!r.bookings) return; // sin conexión: conservar lo que ya había
+  S.bookings = r.bookings;
   S.bookings.forEach(b=>{ if(b.email && !S.userNames[b.email]) S.userNames[b.email]=b.email; });
   if(S.user?.isAdmin) {
     const ur = await api('getUsers',{});
